@@ -28,3 +28,4 @@ if (randomNumber === 0) {
 console.log("Computers choice: " + computerChoice)
 
 document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
+document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
