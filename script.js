@@ -14,3 +14,17 @@ let computerWins = 0;
 function playRound(playerChoice) {
     console.log("Player picked: " + playerChoice);
 }
+
+let randomNumber = Math.floor(Math.random() * 3);
+let computerChoice;
+
+if (randomNumber === 0) {
+    computerChoice = "rock";
+} else if (randomNumber === 1) {
+    computerChoice = "paper";
+} else {
+    computerChoice = "scissors";
+}
+console.log("Computers choice: " + computerChoice)
+
+document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
