@@ -34,3 +34,29 @@ startGameBtn.addEventListener("click", function() {
     document.getElementById("playerLabel").textContent = playerName;
     introScreen.classList.add("intro-hidden");
 });
+
+
+
+// POKEMON VIDEO INTRO
+
+const videoIntro = document.getElementById("videoIntro");
+const skipVideoBtn = document.getElementById("skipVideoBtn");
+
+function finishVideoIntro() {
+    videoIntro.classList.add("video-hidden");
+}
+
+// Skip the anime opening
+skipVideoBtn.addEventListener("click", finishVideoIntro);
+
+// Detect when the YouTube video finishes
+const openingVideo = document.getElementById("openingVideo");
+
+window.addEventListener("message", function(event) {
+    if (event.origin === "https://www.youtube.com") {
+        if (typeof event.data === "string" &&
+            event.data.includes('"info":0')) {
+            finishVideoIntro();
+        }
+    }
+});
