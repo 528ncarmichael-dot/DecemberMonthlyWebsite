@@ -1,88 +1,303 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rock Paper Scissors</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Type Battle</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <nav class="navbar site-nav">
-    <div class="container">
-      <span class="navbar-brand">Rock Paper Scissors</span>
-      <span class="nav-tag">Best of 3</span>
-    </div>
-  </nav>
-
-  <header class="hero text-center">
-    <div class="container">
-      <h1 id="greeting">Welcome, Player!</h1>
-      <p class="lead">First to win 2 rounds takes the series.</p>
-    </div>
-  </header>
-
-  <main class="container my-4">
-
-    <section class="row justify-content-center text-center mb-4">
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">You</p>
-          <p class="score-number" id="playerScore">0</p>
+    <nav class="navbar site-nav">
+        <div class="container">
+            <span class="navbar-brand">
+                <span class="pokeball">◉</span> POKEMON BATTLE
+            </span>
+            <span class="nav-tag">TRAINER LEAGUE • BEST OF 3</span>
         </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">Computer</p>
-          <p class="score-number" id="computerScore">0</p>
+    </nav>
+
+    <!-- INTRODUCTION -->
+    <header class="hero text-center">
+        <div class="hero-stars">✦　✧　✦　✧　✦</div>
+
+        <div class="container">
+            <p class="eyebrow">★ WELCOME, TRAINER ★</p>
+
+            <h1 id="greeting">POKEMON TYPE BATTLE</h1>
+
+            <p class="hero-description">
+                Choose your element. Challenge your rival.
+                Become the ultimate type champion!
+            </p>
+
+            <div class="type-preview">
+                <div class="preview-type fire-preview">
+                    <span>🔥</span>
+                    <strong>FIRE</strong>
+                    <small>ROCK</small>
+                </div>
+
+                <div class="preview-type water-preview">
+                    <span>💧</span>
+                    <strong>WATER</strong>
+                    <small>PAPER</small>
+                </div>
+
+                <div class="preview-type grass-preview">
+                    <span>🌿</span>
+                    <strong>GRASS</strong>
+                    <small>SCISSORS</small>
+                </div>
+            </div>
+
+            <a href="#battle" class="start-button">
+                START BATTLE ⚔
+            </a>
         </div>
-      </div>
-    </section>
+    </header>
 
-    <section class="row align-items-center text-center g-3">
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5" id="playerLabel">Player</h2>
-          <img id="playerImg" src="images/mystery.svg" alt="Player choice">
+    <main class="container battle-container my-5" id="battle">
+
+        <div class="section-heading">
+            <span>TRAINER CHALLENGE</span>
+            <h2>THE BATTLE ARENA</h2>
+            <p>First trainer to win 2 rounds claims victory!</p>
         </div>
-      </div>
-      <div class="col-12 col-md-2">
-        <p class="vs">VS</p>
-      </div>
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5">Computer</h2>
-          <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
-        </div>
-      </div>
-    </section>
 
-    <p class="round-result text-center my-4" id="roundResult">Pick rock, paper or scissors to start.</p>
+        <!-- SCOREBOARD -->
+        <section class="scoreboard row g-3 justify-content-center mb-4">
 
-    <section class="row justify-content-center g-2 text-center" id="choiceButtons">
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="rockBtn" onclick ="playRound('Rock')">Rock</button>
-      </div>
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="paperBtn" onclick ="playRound('Paper')">Paper</button>
-      </div>
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="scissorsBtn" onclick ="playRound('Scissors')">Scissors</button>
-      </div>
-    </section>
+            <div class="col-6 col-md-4">
+                <div class="score-box player-score-box">
+                    <span class="score-icon">🏅</span>
+                    <p class="score-label" id="playerScoreLabel">YOUR WINS</p>
+                    <p class="score-number" id="playerScore">0</p>
+                    <span class="score-subtitle">PLAYER</span>
+                </div>
+            </div>
 
-    <section class="win-banner text-center d-none" id="winBanner">
-      <h2 id="winMessage">Series over!</h2>
-      <button class="btn btn-reset" id="resetBtn">Play Again</button>
-    </section>
+            <div class="col-6 col-md-4">
+                <div class="score-box computer-score-box">
+                    <span class="score-icon">🏅</span>
+                    <p class="score-label">RIVAL WINS</p>
+                    <p class="score-number" id="computerScore">0</p>
+                    <span class="score-subtitle">COMPUTER</span>
+                </div>
+            </div>
 
-  </main>
+        </section>
 
-  <footer class="site-footer text-center">
-    <p>Monthly Website #3</p>
-  </footer>
+        <!-- BATTLE ARENA -->
+        <section class="battle-arena">
 
-  <script src="script.js"></script>
+            <div class="arena-top">
+                <span>⚡ LIVE BATTLE ⚡</span>
+                <span class="arena-status">● READY</span>
+            </div>
+
+            <div class="row align-items-center text-center g-3">
+
+                <!-- PLAYER -->
+                <div class="col-12 col-md-5">
+                    <div class="trainer-card player-trainer">
+
+                        <div class="trainer-tag">YOUR TRAINER</div>
+
+                        <div class="trainer-avatar">🧢</div>
+
+                        <h2 class="trainer-name" id="playerLabel">Player</h2>
+
+                        <div class="health-label">
+                            <span>HP</span>
+                            <span>100 / 100</span>
+                        </div>
+
+                        <div class="health-bar">
+                            <div class="health-fill player-health"></div>
+                        </div>
+
+                        <div class="pokemon-display">
+                            <img id="playerImg" src="images/mystery.svg" alt="Player's selected type">
+                        </div>
+
+                        <p class="pokemon-caption">YOUR ACTIVE TYPE</p>
+
+                    </div>
+                </div>
+
+                <!-- VS -->
+                <div class="col-12 col-md-2">
+                    <div class="battle-middle">
+                        <div class="battle-lightning">⚡</div>
+                        <p class="vs">VS</p>
+                        <div class="battle-lightning">⚡</div>
+                    </div>
+                </div>
+
+                <!-- COMPUTER -->
+                <div class="col-12 col-md-5">
+                    <div class="trainer-card computer-trainer">
+
+                        <div class="trainer-tag">RIVAL TRAINER</div>
+
+                        <div class="trainer-avatar">🎩</div>
+
+                        <h2 class="trainer-name">RIVAL</h2>
+
+                        <div class="health-label">
+                            <span>HP</span>
+                            <span>100 / 100</span>
+                        </div>
+
+                        <div class="health-bar">
+                            <div class="health-fill computer-health"></div>
+                        </div>
+
+                        <div class="pokemon-display">
+                            <img id="computerImg" src="images/mystery.svg" alt="Computer's selected type">
+                        </div>
+
+                        <p class="pokemon-caption">RIVAL'S ACTIVE TYPE</p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="battle-bottom">
+                ✦ A NEW CHALLENGER APPROACHES ✦
+            </div>
+
+        </section>
+
+        <!-- RESULT -->
+        <section class="result-panel text-center">
+            <span class="result-icon">⚔</span>
+            <p class="result-heading">BATTLE ANNOUNCEMENT</p>
+
+            <p class="round-result" id="roundResult">
+                Choose your element to begin the battle!
+            </p>
+        </section>
+
+        <!-- TYPE SELECTION -->
+        <section class="selection-section">
+
+            <div class="section-heading">
+                <span>CHOOSE YOUR ELEMENT</span>
+                <h2>SELECT YOUR ATTACK</h2>
+                <p>Every element has a strength and a weakness.</p>
+            </div>
+
+            <div class="row g-3" id="choiceButtons">
+
+                <div class="col-12 col-md-4">
+                    <button class="btn btn-choice fire-choice w-100"
+                        id="rockBtn" onclick="playRound('Rock')">
+
+                        <span class="choice-symbol">🔥</span>
+                        <span class="choice-type">FIRE TYPE</span>
+                        <span class="choice-name">ROCK</span>
+                        <span class="choice-description">Powerful flames and burning attacks</span>
+                        <span class="choice-select">SELECT ATTACK →</span>
+
+                    </button>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <button class="btn btn-choice water-choice w-100"
+                        id="paperBtn" onclick="playRound('Paper')">
+
+                        <span class="choice-symbol">💧</span>
+                        <span class="choice-type">WATER TYPE</span>
+                        <span class="choice-name">PAPER</span>
+                        <span class="choice-description">Ocean waves and powerful currents</span>
+                        <span class="choice-select">SELECT ATTACK →</span>
+
+                    </button>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <button class="btn btn-choice grass-choice w-100"
+                        id="scissorsBtn" onclick="playRound('Scissors')">
+
+                        <span class="choice-symbol">🌿</span>
+                        <span class="choice-type">GRASS TYPE</span>
+                        <span class="choice-name">SCISSORS</span>
+                        <span class="choice-description">Nature, vines and sharp leaves</span>
+                        <span class="choice-select">SELECT ATTACK →</span>
+
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BATTLE RULES -->
+        <section class="rules-panel">
+
+            <div class="section-heading">
+                <span>TYPE MATCHUPS</span>
+                <h2>KNOW YOUR ELEMENTS</h2>
+            </div>
+
+            <div class="row g-3 text-center">
+
+                <div class="col-12 col-md-4">
+                    <div class="rule-card">
+                        <span>🔥</span>
+                        <h3>FIRE</h3>
+                        <p>Defeats GRASS</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="rule-card">
+                        <span>💧</span>
+                        <h3>WATER</h3>
+                        <p>Defeats FIRE</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="rule-card">
+                        <span>🌿</span>
+                        <h3>GRASS</h3>
+                        <p>Defeats WATER</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SERIES END -->
+        <section class="win-banner text-center d-none" id="winBanner">
+            <div class="trophy">🏆</div>
+            <h2 id="winMessage">SERIES OVER!</h2>
+            <p>The battle has concluded, Trainer!</p>
+            <button class="btn btn-reset" id="resetBtn">↻ PLAY AGAIN</button>
+        </section>
+
+    </main>
+
+    <footer class="site-footer text-center">
+        <p>⚡ POKEMON TYPE BATTLE ⚡</p>
+        <small>MONTHLY WEBSITE #3 • TRAINER LEAGUE</small>
+    </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
