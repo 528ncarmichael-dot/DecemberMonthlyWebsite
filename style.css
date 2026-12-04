@@ -769,3 +769,7 @@ body {
     font-size: 10px;
     cursor: pointer;
 }
+
+#openingVideo {
+    pointer-events: none;
+}
