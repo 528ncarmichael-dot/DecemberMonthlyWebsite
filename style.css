@@ -599,6 +599,19 @@ body {
     color: #ffcb05;
 }
 
+.intro-name-input {
+    display: block;
+    width: min(100%, 320px);
+    margin: 25px auto 0;
+    padding: 12px;
+    border: 3px solid #fff8dc;
+    background: #fff;
+    color: #172b45;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    text-align: center;
+}
+
 /* POKEBALL */
 
 .intro-ball {
@@ -646,7 +659,7 @@ body {
 /* START BUTTON */
 
 #startGameBtn {
-    margin-top: 35px;
+    margin-top: 20px;
     padding: 16px 25px;
 
     background: #ffcb05;

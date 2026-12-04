@@ -1,12 +1,3 @@
-let playerName = prompt("What's your name?");
-
-if (playerName === "" || playerName === null) {
-    playerName = "Random Person That I Do Not Know";
-}
-
-document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
-document.getElementById("playerLabel").textContent = playerName;
-
 let playerWins = 0;
 let computerWins = 0;
 
@@ -34,7 +25,12 @@ function playRound(playerChoice) {
 
 const introScreen = document.getElementById("introScreen");
 const startGameBtn = document.getElementById("startGameBtn");
+const playerNameInput = document.getElementById("playerNameInput");
 
 startGameBtn.addEventListener("click", function() {
+    const playerName = playerNameInput.value.trim() || "Random Person That I Do Not Know";
+
+    document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
+    document.getElementById("playerLabel").textContent = playerName;
     introScreen.classList.add("intro-hidden");
 });
