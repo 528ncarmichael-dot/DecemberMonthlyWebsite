@@ -28,3 +28,13 @@ function playRound(playerChoice) {
     document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
     document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
 }
+
+
+// POKEMON INTRO SCREEN
+
+const introScreen = document.getElementById("introScreen");
+const startGameBtn = document.getElementById("startGameBtn");
+
+startGameBtn.addEventListener("click", function() {
+    introScreen.classList.add("intro-hidden");
+});
