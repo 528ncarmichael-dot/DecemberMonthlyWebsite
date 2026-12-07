@@ -117,95 +117,117 @@
         </section>
 
         <!-- BATTLE SCREEN -->
-        <section class="battle-screen">
+        
+<section class="battle-screen">
 
-            <div class="battle-top">
-                <span>● BATTLE IN PROGRESS</span>
-                <span>BEST OF 3</span>
+    <!-- POKEMON BATTLEFIELD -->
+    <div class="pokemon-battlefield">
+
+        <!-- RIVAL STATUS -->
+        <div class="pokemon-status rival-status">
+            <div class="status-top">
+                <h3>RIVAL'S POKEMON</h3>
+                <span>Lv. 15</span>
             </div>
 
-            <div class="battlefield">
-
-                <div class="pokemon-side opponent">
-                    <div class="pokemon-info">
-                        <h3>RIVAL</h3>
-                        <div class="hp-label">HP <span>100</span></div>
-                        <div class="hp-bar">
-                            <div class="hp-fill"></div>
-                        </div>
-                    </div>
-
-                    <div class="pokemon-platform opponent-platform">
-                        <img id="computerImg" src="images/mystery.svg" alt="Rival Pokemon">
-                    </div>
+            <div class="status-bottom">
+                <span>HP</span>
+                <div class="hp-bar">
+                    <div class="hp-fill" id="computerHP"></div>
                 </div>
+                <span id="computerHPText">100%</span>
+            </div>
+        </div>
 
-                <div class="pokemon-side player">
-                    <div class="pokemon-platform player-platform">
-                        <img id="playerImg" src="images/mystery.svg" alt="Your Pokemon">
-                    </div>
+        <!-- RIVAL POKEMON -->
+        <div class="battle-sprite rival-sprite">
+            <div class="battle-platform"></div>
+            <img id="computerImg" src="images/mystery.svg"
+                alt="Rival Pokemon">
+        </div>
 
-                    <div class="pokemon-info">
-                        <h3 id="playerLabel">PLAYER</h3>
-                        <div class="hp-label">HP <span>100</span></div>
-                        <div class="hp-bar">
-                            <div class="hp-fill"></div>
-                        </div>
-                    </div>
-                </div>
+        <!-- PLAYER POKEMON -->
+        <div class="battle-sprite player-sprite">
+            <div class="battle-platform"></div>
+            <img id="playerImg" src="images/mystery.svg"
+                alt="Your Pokemon">
+        </div>
 
+        <!-- PLAYER STATUS -->
+        <div class="pokemon-status player-status">
+            <div class="status-top">
+                <h3 id="playerLabel">PLAYER</h3>
+                <span>Lv. 15</span>
             </div>
 
-            <!-- DIALOGUE -->
-            <div class="dialogue-box">
-                <p id="roundResult">
-                    A rival trainer challenges you! Choose your Pokemon type!
-                </p>
-                <span class="dialogue-arrow">▼</span>
-            </div>
-
-        </section>
-
-        <!-- TYPE SELECT -->
-        <section class="selection-section">
-
-            <div class="selection-heading">
-                <h2>WHAT WILL YOU DO?</h2>
-                <p>SELECT YOUR TYPE</p>
-            </div>
-
-            <div class="row g-3" id="choiceButtons">
-
-                <div class="col-12 col-md-4">
-                    <button class="btn btn-choice fire-choice w-100"
-                        id="rockBtn" onclick="playRound('Fire')">
-                        <span>🔥</span>
-                        <strong>FIRE</strong>
-                        <small>ROCK</small>
-                    </button>
+            <div class="status-bottom">
+                <span>HP</span>
+                <div class="hp-bar">
+                    <div class="hp-fill" id="playerHP"></div>
                 </div>
-
-                <div class="col-12 col-md-4">
-                    <button class="btn btn-choice water-choice w-100"
-                        id="paperBtn" onclick="playRound('Water')">
-                        <span>💧</span>
-                        <strong>WATER</strong>
-                        <small>PAPER</small>
-                    </button>
-                </div>
-
-                <div class="col-12 col-md-4">
-                    <button class="btn btn-choice grass-choice w-100"
-                        id="scissorsBtn" onclick="playRound('Grass')">
-                        <span>🌿</span>
-                        <strong>GRASS</strong>
-                        <small>SCISSORS</small>
-                    </button>
-                </div>
-
+                <span id="playerHPText">100%</span>
             </div>
+        </div>
 
-        </section>
+    </div>
+
+    <!-- BOTTOM POKEMON MENU -->
+    <div class="pokemon-controls">
+
+        <!-- DIALOGUE -->
+        <div class="pokemon-dialogue">
+            <p id="roundResult">
+                A rival trainer wants to battle!
+                What will you do?
+            </p>
+            <span class="dialogue-arrow">▼</span>
+        </div>
+
+        <!-- MAIN MENU -->
+        <div class="pokemon-menu" id="mainMenu">
+
+            <button onclick="openFightMenu()">
+                <span class="menu-cursor">▶</span> FIGHT
+            </button>
+
+            <button onclick="showUnavailable('BAG')">
+                BAG
+            </button>
+
+            <button onclick="showUnavailable('POKEMON')">
+                POKEMON
+            </button>
+
+            <button onclick="runAway()">
+                RUN
+            </button>
+
+        </div>
+
+        <!-- FIGHT / MOVE MENU -->
+        <div class="pokemon-menu move-menu" id="moveMenu" hidden>
+
+            <button onclick="playRound('Fire')">
+                🔥 FIRE
+            </button>
+
+            <button onclick="playRound('Water')">
+                💧 WATER
+            </button>
+
+            <button onclick="playRound('Grass')">
+                🌿 GRASS
+            </button>
+
+            <button onclick="closeFightMenu()">
+                BACK
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
 
         <!-- TYPE MATCHUPS -->
         <section class="type-chart">
