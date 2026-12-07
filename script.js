@@ -1,9 +1,9 @@
 let playerWins = 0;
 let computerWins = 0;
-
 let playerHealth = 100;
 let computerHealth = 100;
 let gameOver = false;
+let playerTrainer = "brendan";
 
 // Function that plays the game
 
@@ -15,40 +15,87 @@ function playRound(playerChoice) {
 
     console.log("Player picked: " + playerChoice);
 
+    // Choose computer move
+
     let randomNumber = Math.floor(Math.random() * 3);
     let computerChoice;
 
     if (randomNumber === 0) {
-        computerChoice = "Fire";
+        computerChoice = "Razor Leaf";
     } else if (randomNumber === 1) {
-        computerChoice = "Water";
+        computerChoice = "Flamethrower";
     } else {
-        computerChoice = "Grass";
+        computerChoice = "Water Gun";
     }
 
-    console.log("Computers choice: " + computerChoice);
+    console.log("Computer picked: " + computerChoice);
 
-    document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
-    document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
+    // Change moves into types
+
+    let playerType;
+    let computerType;
+
+    if (playerChoice === "Razor Leaf") {
+        playerType = "Grass";
+    } else if (playerChoice === "Flamethrower") {
+        playerType = "Fire";
+    } else {
+        playerType = "Water";
+    }
+
+    if (computerChoice === "Razor Leaf") {
+        computerType = "Grass";
+    } else if (computerChoice === "Flamethrower") {
+        computerType = "Fire";
+    } else {
+        computerType = "Water";
+    }
+
+    // Transform Ditto into Pokemon
+
+    let playerPokemon;
+    let computerPokemon;
+
+    if (playerType === "Grass") {
+        playerPokemon = "venusaur";
+    } else if (playerType === "Fire") {
+        playerPokemon = "charizard";
+    } else {
+        playerPokemon = "blastoise";
+    }
+
+    if (computerType === "Grass") {
+        computerPokemon = "venusaur";
+    } else if (computerType === "Fire") {
+        computerPokemon = "charizard";
+    } else {
+        computerPokemon = "blastoise";
+    }
+
+    document.getElementById("playerImg").src =
+        "https://play.pokemonshowdown.com/sprites/ani-back/" + playerPokemon + ".gif";
+
+    document.getElementById("computerImg").src =
+        "https://play.pokemonshowdown.com/sprites/ani/" + computerPokemon + ".gif";
 
     // Check winner
 
-    if (playerChoice === computerChoice) {
+    if (playerType === computerType) {
         document.getElementById("roundResult").textContent =
-            "Both Pokemon used " + playerChoice + "! It's a tie!";
+            "Both Ditto used " + playerChoice + " and " + computerChoice + "! It's a tie!";
     } else if (
-        (playerChoice === "Fire" && computerChoice === "Grass") ||
-        (playerChoice === "Water" && computerChoice === "Fire") ||
-        (playerChoice === "Grass" && computerChoice === "Water")
+        (playerType === "Fire" && computerType === "Grass") ||
+        (playerType === "Water" && computerType === "Fire") ||
+        (playerType === "Grass" && computerType === "Water")
     ) {
         playerWins = playerWins + 1;
         computerHealth = computerHealth - 50;
-
         if (computerHealth < 0) {
             computerHealth = 0;
         }
         document.getElementById("roundResult").textContent =
-            "Your " + playerChoice + " defeated the rival's " + computerChoice + "!";
+            "Your Ditto transformed into " + playerPokemon +
+            " and used " + playerChoice + "! You won!";
     } else {
         computerWins = computerWins + 1;
         playerHealth = playerHealth - 50;
@@ -56,7 +103,8 @@ function playRound(playerChoice) {
             playerHealth = 0;
         }
         document.getElementById("roundResult").textContent =
-            "The rival's " + computerChoice + " defeated your " + playerChoice + "!";
+            "Cynthia's Ditto transformed into " + computerPokemon +
+            " and used " + computerChoice + "! You lost!";
     }
 
     // Update scores and health
@@ -71,9 +119,9 @@ function playRound(playerChoice) {
     // Check if someone won
 
     if (playerWins === 2) {
-        finishBattle("YOU WIN!");
+        finishBattle("YOU DEFEATED CYNTHIA!");
     } else if (computerWins === 2) {
-        finishBattle("YOU LOSE!");
+        finishBattle("CYNTHIA DEFEATED YOU!");
     } else {
         closeFightMenu();
     }
@@ -95,7 +143,8 @@ function closeFightMenu() {
 }
 
 function showUnavailable(option) {
-    document.getElementById("roundResult").textContent = option + " unavailable!";
+    document.getElementById("roundResult").textContent =
+        option + " unavailable!";
 }
 
 function runAway() {
@@ -127,13 +176,15 @@ document.getElementById("resetBtn").addEventListener("click", function() {
     document.getElementById("computerHP").style.width = "100%";
     document.getElementById("playerHPText").textContent = "100%";
     document.getElementById("computerHPText").textContent = "100%";
-    document.getElementById("playerImg").src = "images/mystery.svg";
-    document.getElementById("computerImg").src = "images/mystery.svg";
+    document.getElementById("playerImg").src =
+        "https://play.pokemonshowdown.com/sprites/ani-back/ditto.gif";
+    document.getElementById("computerImg").src =
+        "https://play.pokemonshowdown.com/sprites/ani/ditto.gif";
     document.getElementById("winBanner").classList.add("d-none");
     document.getElementById("mainMenu").hidden = false;
     document.getElementById("moveMenu").hidden = true;
     document.getElementById("roundResult").textContent =
-        "A rival trainer wants to battle! What will you do?";
+        "Cynthia wants to battle! What will you do?";
 });
 
 // POKEMON INTRO SCREEN
@@ -143,25 +194,33 @@ const startGameBtn = document.getElementById("startGameBtn");
 const playerNameInput = document.getElementById("playerNameInput");
 
 startGameBtn.addEventListener("click", function() {
-
-    const playerName = playerNameInput.value.trim() || "Random Person That I Do Not Know";
-
-    document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
+    const playerName = playerNameInput.value.trim() ||
+        "Random Person That I Do Not Know";
+    playerTrainer = document.querySelector(
+        'input[name="trainerChoice"]:checked'
+    ).value;
+    document.getElementById("greeting").textContent =
+        "Welcome, " + playerName + "!";
     document.getElementById("playerLabel").textContent = playerName;
-
+    document.getElementById("playerTrainerImg").src =
+        "https://play.pokemonshowdown.com/sprites/trainers/" +
+        playerTrainer + ".png";
+    document.getElementById("computerTrainerImg").src =
+        "https://play.pokemonshowdown.com/sprites/trainers/cynthia.png";
+    document.getElementById("playerImg").src =
+        "https://play.pokemonshowdown.com/sprites/ani-back/ditto.gif";
+    document.getElementById("computerImg").src =
+        "https://play.pokemonshowdown.com/sprites/ani/ditto.gif";
     introScreen.classList.add("intro-hidden");
-
 });
 
 // POKEMON VIDEO INTRO
 
 const videoIntro = document.getElementById("videoIntro");
 const skipVideoBtn = document.getElementById("skipVideoBtn");
-
 function finishVideoIntro() {
     videoIntro.classList.add("video-hidden");
 }
-
 skipVideoBtn.addEventListener("click", finishVideoIntro);
 const openingVideo = document.getElementById("openingVideo");
 window.addEventListener("message", function(event) {

@@ -54,7 +54,27 @@
         </p>
 
         <input id="playerNameInput" class="intro-name-input" type="text"
-            placeholder="TRAINER NAME" aria-label="Trainer name">
+    placeholder="TRAINER NAME" aria-label="Trainer name">
+
+<h2>CHOOSE YOUR TRAINER</h2>
+
+<div class="trainer-choices">
+
+    <label class="trainer-option">
+        <input type="radio" name="trainerChoice" value="brendan" checked>
+        <img src="https://play.pokemonshowdown.com/sprites/trainers/brendan.png"
+             alt="Male trainer">
+        <span>MALE</span>
+    </label>
+
+    <label class="trainer-option">
+        <input type="radio" name="trainerChoice" value="may">
+        <img src="https://play.pokemonshowdown.com/sprites/trainers/may.png"
+             alt="Female trainer">
+        <span>FEMALE</span>
+    </label>
+
+</div>
 
         <button id="startGameBtn">
             PRESS START
@@ -139,6 +159,20 @@
             </div>
         </div>
 
+        <!-- CYNTHIA -->
+<div class="trainer-sprite rival-trainer">
+    <img id="computerTrainerImg"
+         src="https://play.pokemonshowdown.com/sprites/trainers/cynthia.png"
+         alt="Cynthia">
+</div>
+
+<!-- PLAYER TRAINER -->
+<div class="trainer-sprite player-trainer">
+    <img id="playerTrainerImg"
+         src="https://play.pokemonshowdown.com/sprites/trainers/brendan.png"
+         alt="Your trainer">
+</div>
+
         <!-- RIVAL POKEMON -->
         <div class="battle-sprite rival-sprite">
             <div class="battle-platform"></div>
@@ -205,25 +239,25 @@
         </div>
 
         <!-- FIGHT / MOVE MENU -->
-        <div class="pokemon-menu move-menu" id="moveMenu" hidden>
+<div class="pokemon-menu move-menu" id="moveMenu" hidden>
 
-            <button onclick="playRound('Fire')">
-                🔥 FIRE
-            </button>
+    <button onclick="playRound('Razor Leaf')">
+        🌿 RAZOR LEAF
+    </button>
 
-            <button onclick="playRound('Water')">
-                💧 WATER
-            </button>
+    <button onclick="playRound('Flamethrower')">
+        🔥 FLAMETHROWER
+    </button>
 
-            <button onclick="playRound('Grass')">
-                🌿 GRASS
-            </button>
+    <button onclick="playRound('Water Gun')">
+        💧 WATER GUN
+    </button>
 
-            <button onclick="closeFightMenu()">
-                BACK
-            </button>
+    <button onclick="closeFightMenu()">
+        BACK
+    </button>
 
-        </div>
+</div>
 
     </div>
 

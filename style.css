@@ -1131,3 +1131,151 @@ body {
 .hp-fill {
     transition: width 0.5s ease;
 }
+
+/* TRAINER SELECTION */
+
+.trainer-choices {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 20px 0;
+}
+
+.trainer-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    border: 3px solid #ffcb05;
+    background: #263b59;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+}
+
+.trainer-option input {
+    margin-bottom: 8px;
+}
+
+.trainer-option img {
+    height: 100px;
+    width: 85px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.trainer-option span {
+    margin-top: 8px;
+    color: white;
+}
+
+.trainer-option:has(input:checked) {
+    background: #477db5;
+    border-color: white;
+}
+
+
+/* TRAINER SPRITES */
+
+.trainer-sprite {
+    position: absolute;
+    z-index: 1;
+    width: 110px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trainer-sprite img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.rival-trainer {
+    top: 125px;
+    right: 2%;
+}
+
+.player-trainer {
+    bottom: 5px;
+    left: 2%;
+}
+
+
+/* POKEMON SPRITE POSITIONS */
+
+.rival-sprite {
+    top: 120px;
+    right: 24%;
+    z-index: 2;
+}
+
+.player-sprite {
+    bottom: 5px;
+    left: 24%;
+    z-index: 2;
+}
+
+
+/* THROWING POKEBALL EFFECT */
+
+.trainer-ball {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(to bottom, #ed4141 50%, white 50%);
+    border: 3px solid #222;
+    border-radius: 50%;
+    z-index: 5;
+    animation: ballThrow 1s ease-out forwards;
+}
+
+@keyframes ballThrow {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(75px, -90px) scale(.5);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+
+    .trainer-sprite {
+        width: 75px;
+        height: 110px;
+    }
+
+    .rival-trainer {
+        top: 125px;
+        right: 0;
+    }
+
+    .player-trainer {
+        bottom: 0;
+        left: 0;
+    }
+
+    .rival-sprite {
+        right: 22%;
+    }
+
+    .player-sprite {
+        left: 22%;
+    }
+
+    .trainer-option img {
+        height: 80px;
+        width: 65px;
+    }
+
+}
