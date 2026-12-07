@@ -8,11 +8,11 @@ function playRound(playerChoice) {
     let computerChoice;
 
     if (randomNumber === 0) {
-        computerChoice = "rock";
+        computerChoice = "Fire";
     } else if (randomNumber === 1) {
-        computerChoice = "paper";
+        computerChoice = "Water";
     } else {
-        computerChoice = "scissors";
+        computerChoice = "Grass";
     }
     console.log("Computers choice: " + computerChoice)
 
