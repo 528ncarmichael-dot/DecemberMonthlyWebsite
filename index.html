@@ -62,14 +62,14 @@
 
     <label class="trainer-option">
         <input type="radio" name="trainerChoice" value="brendan" checked>
-        <img src="https://play.pokemonshowdown.com/sprites/trainers/brendan.png"
+        <img src="images/maletrainer.svg"
              alt="Male trainer">
         <span>MALE</span>
     </label>
 
     <label class="trainer-option">
         <input type="radio" name="trainerChoice" value="may">
-        <img src="https://play.pokemonshowdown.com/sprites/trainers/may.png"
+        <img src="images/femaletrainer.svg"
              alt="Female trainer">
         <span>FEMALE</span>
     </label>
@@ -105,9 +105,9 @@
             </p>
 
             <div class="type-preview">
-                <span class="fire-text">🔥 FIRE</span>
-                <span class="water-text">💧 WATER</span>
-                <span class="grass-text">🌿 GRASS</span>
+                <span class="fire-text">FLYING</span>
+                <span class="water-text">ROCK</span>
+                <span class="grass-text">FIGHTING</span>
             </div>
 
             <a href="#battle" class="start-button">START BATTLE</a>
@@ -169,7 +169,7 @@
 <!-- PLAYER TRAINER -->
 <div class="trainer-sprite player-trainer">
     <img id="playerTrainerImg"
-         src="https://play.pokemonshowdown.com/sprites/trainers/brendan.png"
+         src="images/maletrainer.svg"
          alt="Your trainer">
 </div>
 
@@ -241,16 +241,16 @@
         <!-- FIGHT / MOVE MENU -->
 <div class="pokemon-menu move-menu" id="moveMenu" hidden>
 
-    <button onclick="playRound('Razor Leaf')">
-        🌿 RAZOR LEAF
+    <button onclick="playRound('Aerial Ace')">
+        🪽 AERIAL ACE
     </button>
 
-    <button onclick="playRound('Flamethrower')">
-        🔥 FLAMETHROWER
+    <button onclick="playRound('Stone Edge')">
+        🪨 STONE EDGE
     </button>
 
-    <button onclick="playRound('Water Gun')">
-        💧 WATER GUN
+    <button onclick="playRound('Brick Break')">
+        👊 BRICK BREAK
     </button>
 
     <button onclick="closeFightMenu()">
@@ -268,21 +268,21 @@
             <h2>TYPE MATCHUPS</h2>
 
             <div class="type-matchup">
-                <span>🔥 FIRE</span>
+                <span>Fighting</span>
                 <span>→</span>
-                <span>🌿 GRASS</span>
+                <span>Rock</span>
             </div>
 
             <div class="type-matchup">
-                <span>💧 WATER</span>
+                <span>Rock</span>
                 <span>→</span>
-                <span>🔥 FIRE</span>
+                <span>Flying</span>
             </div>
 
             <div class="type-matchup">
-                <span>🌿 GRASS</span>
+                <span>Flying</span>
                 <span>→</span>
-                <span>💧 WATER</span>
+                <span>Fighting</span>
             </div>
         </section>
 

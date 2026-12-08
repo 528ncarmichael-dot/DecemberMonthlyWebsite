@@ -21,11 +21,11 @@ function playRound(playerChoice) {
     let computerChoice;
 
     if (randomNumber === 0) {
-        computerChoice = "Razor Leaf";
+        computerChoice = "Aerial Ace";
     } else if (randomNumber === 1) {
-        computerChoice = "Flamethrower";
+        computerChoice = "Stone Edge";
     } else {
-        computerChoice = "Water Gun";
+        computerChoice = "Brick Break";
     }
 
     console.log("Computer picked: " + computerChoice);
@@ -35,20 +35,20 @@ function playRound(playerChoice) {
     let playerType;
     let computerType;
 
-    if (playerChoice === "Razor Leaf") {
-        playerType = "Grass";
-    } else if (playerChoice === "Flamethrower") {
-        playerType = "Fire";
+    if (playerChoice === "Aerial Ace") {
+        playerType = "Flying";
+    } else if (playerChoice === "Stone Edge") {
+        playerType = "Rock";
     } else {
-        playerType = "Water";
+        playerType = "Fighting";
     }
 
-    if (computerChoice === "Razor Leaf") {
-        computerType = "Grass";
-    } else if (computerChoice === "Flamethrower") {
-        computerType = "Fire";
+    if (computerChoice === "Aerial Ace") {
+        computerType = "Flying";
+    } else if (computerChoice === "Stone Edge") {
+        computerType = "Rock";
     } else {
-        computerType = "Water";
+        computerType = "Fighting";
     }
 
     // Transform Ditto into Pokemon
@@ -56,20 +56,20 @@ function playRound(playerChoice) {
     let playerPokemon;
     let computerPokemon;
 
-    if (playerType === "Grass") {
-        playerPokemon = "venusaur";
-    } else if (playerType === "Fire") {
-        playerPokemon = "charizard";
+    if (playerType === "Flying") {
+        playerPokemon = "pidgeot";
+    } else if (playerType === "Rock") {
+        playerPokemon = "tyranitar";
     } else {
-        playerPokemon = "blastoise";
+        playerPokemon = "machamp";
     }
 
-    if (computerType === "Grass") {
-        computerPokemon = "venusaur";
-    } else if (computerType === "Fire") {
-        computerPokemon = "charizard";
+    if (computerType === "Flying") {
+        computerPokemon = "pidgeot";
+    } else if (computerType === "Rock") {
+        computerPokemon = "tyranitar";
     } else {
-        computerPokemon = "blastoise";
+        computerPokemon = "machamp";
     }
 
     document.getElementById("playerImg").src =
@@ -84,9 +84,9 @@ function playRound(playerChoice) {
         document.getElementById("roundResult").textContent =
             "Both Ditto used " + playerChoice + " and " + computerChoice + "! It's a tie!";
     } else if (
-        (playerType === "Fire" && computerType === "Grass") ||
-        (playerType === "Water" && computerType === "Fire") ||
-        (playerType === "Grass" && computerType === "Water")
+        (playerType === "Flying" && computerType === "Fighting") ||
+        (playerType === "Rock" && computerType === "Flying") ||
+        (playerType === "Fighting" && computerType === "Rock")
     ) {
         playerWins = playerWins + 1;
         computerHealth = computerHealth - 50;
@@ -203,8 +203,9 @@ startGameBtn.addEventListener("click", function() {
         "Welcome, " + playerName + "!";
     document.getElementById("playerLabel").textContent = playerName;
     document.getElementById("playerTrainerImg").src =
-        "https://play.pokemonshowdown.com/sprites/trainers/" +
-        playerTrainer + ".png";
+        playerTrainer === "may"
+            ? "images/femaletrainer.svg"
+            : "images/maletrainer.svg";
     document.getElementById("computerTrainerImg").src =
         "https://play.pokemonshowdown.com/sprites/trainers/cynthia.png";
     document.getElementById("playerImg").src =
