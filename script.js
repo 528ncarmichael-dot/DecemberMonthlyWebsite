@@ -57,26 +57,20 @@ function playRound(playerChoice) {
     let computerPokemon;
 
     if (playerType === "Flying") {
-        playerPokemon = "pidgeot";
+        playerPokemon = "staraptor";
     } else if (playerType === "Rock") {
-        playerPokemon = "tyranitar";
+        playerPokemon = "onix";
     } else {
-        playerPokemon = "machamp";
+        playerPokemon = "hitmonchan";
     }
 
-    if (computerType === "Flying") {
-        computerPokemon = "pidgeot";
-    } else if (computerType === "Rock") {
-        computerPokemon = "tyranitar";
-    } else {
-        computerPokemon = "machamp";
-    }
+    computerPokemon = "garchomp";
 
     document.getElementById("playerImg").src =
-        "https://play.pokemonshowdown.com/sprites/ani-back/" + playerPokemon + ".gif";
+        "images/" + playerPokemon + ".svg";
 
     document.getElementById("computerImg").src =
-        "https://play.pokemonshowdown.com/sprites/ani/" + computerPokemon + ".gif";
+        "images/" + computerPokemon + ".svg";
 
     // Check winner
 
@@ -103,8 +97,8 @@ function playRound(playerChoice) {
             playerHealth = 0;
         }
         document.getElementById("roundResult").textContent =
-            "Cynthia's Ditto transformed into " + computerPokemon +
-            " and used " + computerChoice + "! You lost!";
+            "Cynthia's Garchomp " +
+            " used " + computerChoice + "! You lost!";
     }
 
     // Update scores and health
@@ -177,9 +171,9 @@ document.getElementById("resetBtn").addEventListener("click", function() {
     document.getElementById("playerHPText").textContent = "100%";
     document.getElementById("computerHPText").textContent = "100%";
     document.getElementById("playerImg").src =
-        "https://play.pokemonshowdown.com/sprites/ani-back/ditto.gif";
+        "images/ditto.svg";
     document.getElementById("computerImg").src =
-        "https://play.pokemonshowdown.com/sprites/ani/ditto.gif";
+        "images/garchomp.svg";
     document.getElementById("winBanner").classList.add("d-none");
     document.getElementById("mainMenu").hidden = false;
     document.getElementById("moveMenu").hidden = true;
@@ -207,11 +201,11 @@ startGameBtn.addEventListener("click", function() {
             ? "images/femaletrainer.svg"
             : "images/maletrainer.svg";
     document.getElementById("computerTrainerImg").src =
-        "https://play.pokemonshowdown.com/sprites/trainers/cynthia.png";
+        "images/cynthia.svg";
     document.getElementById("playerImg").src =
-        "https://play.pokemonshowdown.com/sprites/ani-back/ditto.gif";
+        "images/ditto.svg";
     document.getElementById("computerImg").src =
-        "https://play.pokemonshowdown.com/sprites/ani/ditto.gif";
+        "images/garchomp.svg";
     introScreen.classList.add("intro-hidden");
 });
 
