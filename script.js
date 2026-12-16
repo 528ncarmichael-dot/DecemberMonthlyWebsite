@@ -186,8 +186,13 @@ document.getElementById("resetBtn").addEventListener("click", function() {
 const introScreen = document.getElementById("introScreen");
 const startGameBtn = document.getElementById("startGameBtn");
 const playerNameInput = document.getElementById("playerNameInput");
+const backgroundMusic = document.getElementById("backgroundMusic");
 
 startGameBtn.addEventListener("click", function() {
+    backgroundMusic.play().catch(function(error) {
+        console.error("Background music could not be played:", error);
+    });
+
     const playerName = playerNameInput.value.trim() ||
         "Random Person That I Do Not Know";
     playerTrainer = document.querySelector(
