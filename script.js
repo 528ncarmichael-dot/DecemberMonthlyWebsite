@@ -141,8 +141,10 @@ function showUnavailable(option) {
         option + " unavailable!";
 }
 
+
 function runAway() {
-    finishBattle("YOU RAN AWAY!");
+    document.getElementById("roundResult").textContent =
+        "There is no running from fate...";
 }
 
 // End game
