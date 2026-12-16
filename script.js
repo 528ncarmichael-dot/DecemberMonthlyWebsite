@@ -218,6 +218,7 @@ function finishVideoIntro() {
 }
 skipVideoBtn.addEventListener("click", finishVideoIntro);
 const openingVideo = document.getElementById("openingVideo");
+openingVideo.addEventListener("ended", finishVideoIntro);
 window.addEventListener("message", function(event) {
     if (event.origin === "https://www.youtube.com") {
         if (typeof event.data === "string" &&
