@@ -186,9 +186,12 @@ document.getElementById("resetBtn").addEventListener("click", function() {
 const introScreen = document.getElementById("introScreen");
 const startGameBtn = document.getElementById("startGameBtn");
 const playerNameInput = document.getElementById("playerNameInput");
+const preBackgroundMusic = document.getElementById("preBackgroundMusic");
 const backgroundMusic = document.getElementById("backgroundMusic");
 
 startGameBtn.addEventListener("click", function() {
+    preBackgroundMusic.pause();
+    preBackgroundMusic.currentTime = 0;
     backgroundMusic.play().catch(function(error) {
         console.error("Background music could not be played:", error);
     });
@@ -218,11 +221,24 @@ startGameBtn.addEventListener("click", function() {
 
 const videoIntro = document.getElementById("videoIntro");
 const skipVideoBtn = document.getElementById("skipVideoBtn");
-function finishVideoIntro() {
-    videoIntro.classList.add("video-hidden");
-}
-skipVideoBtn.addEventListener("click", finishVideoIntro);
 const openingVideo = document.getElementById("openingVideo");
+let videoIntroFinished = false;
+
+function finishVideoIntro() {
+    if (videoIntroFinished) {
+        return;
+    }
+
+    videoIntroFinished = true;
+    videoIntro.classList.add("video-hidden");
+    preBackgroundMusic.play().catch(function(error) {
+        console.error("Pre-background music could not be played:", error);
+    });
+}
+skipVideoBtn.addEventListener("click", function() {
+    openingVideo.pause();
+    finishVideoIntro();
+});
 openingVideo.addEventListener("ended", finishVideoIntro);
 window.addEventListener("message", function(event) {
     if (event.origin === "https://www.youtube.com") {
