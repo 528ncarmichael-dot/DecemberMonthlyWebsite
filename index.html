@@ -20,12 +20,13 @@
 <!-- AUDIO -->
 <audio id="preBackgroundMusic" src="audioandvideo/pre-backgroundmusic.mp3" preload="none"></audio>
 <audio id="backgroundMusic" src="audioandvideo/backgroundmusic.mp3" loop preload="none"></audio>
+<audio id="introMusic" src="audioandvideo/intromusic.mp3" preload="auto"></audio>
 
 
 <!-- VIDEO INTRO -->
 <div id="videoIntro">
 
-    <video id="openingVideo" autoplay muted playsinline>
+    <video id="openingVideo" autoplay playsinline preload="auto">
         <source src="audioandvideo/pokemonintro.mp4" type="video/mp4">
     </video>
 
@@ -106,13 +107,13 @@
 
 
 <!-- =====================================
-     GAME BOY COLOR CONSOLE
+     NINTENDO 3DS CONSOLE
 ===================================== -->
 
-<div class="gameboy-console">
+<div class="nintendo-3ds">
 
-    <!-- GAME BOY SCREEN -->
-    <div class="gameboy-screen">
+    <!-- UPPER 3DS SCREEN AND LOWER TOUCH SCREEN -->
+    <div class="ds-game-area">
 
 
         <!-- WEBSITE HEADER -->
@@ -130,7 +131,7 @@
 
 
         <!-- MAIN GAME -->
-        <main class="container battle-container my-5" id="battle">
+        <main class="container battle-container" id="battle">
 
 
             <!-- GAME HEADING -->
@@ -337,22 +338,30 @@
                     <div class="pokemon-menu move-menu" id="moveMenu" hidden>
 
                         <button onclick="playRound('Aerial Ace')">
-                            AERIAL ACE
+                            <span class="menu-move-name">AERIAL ACE</span>
+                            <span class="menu-move-type">FLYING</span>
                         </button>
 
                         <button onclick="playRound('Stone Edge')">
-                            STONE EDGE
+                            <span class="menu-move-name">STONE EDGE</span>
+                            <span class="menu-move-type">ROCK</span>
                         </button>
 
                         <button onclick="playRound('Brick Break')">
-                            BRICK BREAK
+                            <span class="menu-move-name">BRICK BREAK</span>
+                            <span class="menu-move-type">FIGHTING</span>
                         </button>
 
-                        <button onclick="closeFightMenu()">
-                            BACK
+                        <button onclick="playRandomMove()">
+                            <span class="menu-move-name">MYSTERY MOVE</span>
+                            <span class="menu-move-type">RANDOM</span>
                         </button>
 
                     </div>
+
+                    <button class="move-cancel" id="moveCancel" onclick="closeFightMenu()" hidden>
+                        CANCEL
+                    </button>
 
 
                 </div>
@@ -420,58 +429,15 @@
 
         </main>
 
-    </div>
-
-
-    <!-- =================================
-         GAME BOY COLOR HARDWARE
-    ================================== -->
-
-    <div class="gameboy-brand">
-        GAME BOY COLOR
-    </div>
-
-
-    <!-- PHYSICAL BUTTONS -->
-    <div class="gameboy-controls">
-
-
-        <!-- D-PAD -->
-        <div class="dpad">
-
-            <div class="dpad-up"></div>
-
-            <div class="dpad-down"></div>
-
-            <div class="dpad-left"></div>
-
-            <div class="dpad-right"></div>
-
-            <div class="dpad-center"></div>
-
+        <div class="type-matchup-overlay is-dismissed" id="typeMatchupOverlay" role="dialog" aria-modal="true" aria-label="Pokemon type matchups">
+            <section class="type-chart">
+                <h2>TYPE MATCHUPS</h2>
+                <div class="type-matchup"><span>Fighting</span><span>→</span><span>Rock</span></div>
+                <div class="type-matchup"><span>Rock</span><span>→</span><span>Flying</span></div>
+                <div class="type-matchup"><span>Flying</span><span>→</span><span>Fighting</span></div>
+                <p>CLICK OR TAP ANYWHERE TO PLAY</p>
+            </section>
         </div>
-
-
-        <!-- A AND B BUTTONS -->
-        <div class="action-buttons">
-
-            <div class="gameboy-button button-b">
-                B
-            </div>
-
-            <div class="gameboy-button button-a">
-                A
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- SELECT AND START -->
-    <div class="gameboy-bottom">
-
-        SELECT <span></span> START
 
     </div>
 

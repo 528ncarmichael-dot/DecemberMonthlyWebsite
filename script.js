@@ -7,6 +7,12 @@ let playerTrainer = "brendan";
 
 // Function that plays the game
 
+function playRandomMove() {
+    const moves = ["Aerial Ace", "Stone Edge", "Brick Break"];
+    const move = moves[Math.floor(Math.random() * moves.length)];
+    playRound(move);
+}
+
 function playRound(playerChoice) {
 
     if (gameOver) {
@@ -129,11 +135,13 @@ function openFightMenu() {
     }
     document.getElementById("mainMenu").hidden = true;
     document.getElementById("moveMenu").hidden = false;
+    document.getElementById("moveCancel").hidden = false;
 }
 
 function closeFightMenu() {
     document.getElementById("mainMenu").hidden = false;
     document.getElementById("moveMenu").hidden = true;
+    document.getElementById("moveCancel").hidden = true;
 }
 
 function showUnavailable(option) {
@@ -156,6 +164,7 @@ function finishBattle(message) {
     document.getElementById("winBanner").classList.remove("d-none");
     document.getElementById("mainMenu").hidden = true;
     document.getElementById("moveMenu").hidden = true;
+    document.getElementById("moveCancel").hidden = true;
 }
 
 // Reset game
@@ -179,6 +188,7 @@ document.getElementById("resetBtn").addEventListener("click", function() {
     document.getElementById("winBanner").classList.add("d-none");
     document.getElementById("mainMenu").hidden = false;
     document.getElementById("moveMenu").hidden = true;
+    document.getElementById("moveCancel").hidden = true;
     document.getElementById("roundResult").textContent =
         "Cynthia wants to battle! What will you do?";
 });
@@ -205,6 +215,7 @@ startGameBtn.addEventListener("click", function() {
     ).value;
     document.getElementById("greeting").textContent =
         "Welcome, " + playerName + "!";
+    showTypeMatchup();
     document.getElementById("playerLabel").textContent = playerName;
     document.getElementById("playerTrainerImg").src =
         playerTrainer === "may"
@@ -224,6 +235,7 @@ startGameBtn.addEventListener("click", function() {
 const videoIntro = document.getElementById("videoIntro");
 const skipVideoBtn = document.getElementById("skipVideoBtn");
 const openingVideo = document.getElementById("openingVideo");
+const introMusic = document.getElementById("introMusic");
 let videoIntroFinished = false;
 
 function finishVideoIntro() {
@@ -232,11 +244,42 @@ function finishVideoIntro() {
     }
 
     videoIntroFinished = true;
+    openingVideo.pause();
+    introMusic.pause();
+    introMusic.currentTime = 0;
     videoIntro.classList.add("video-hidden");
     preBackgroundMusic.play().catch(function(error) {
         console.error("Pre-background music could not be played:", error);
     });
 }
+
+function startIntroAudio() {
+    if (videoIntroFinished) {
+        return;
+    }
+
+    introMusic.currentTime = openingVideo.currentTime;
+    introMusic.play().catch(function(error) {
+        console.error("Intro music could not be played:", error);
+    });
+}
+
+openingVideo.addEventListener("play", startIntroAudio);
+openingVideo.addEventListener("timeupdate", function() {
+    if (!introMusic.paused &&
+        Math.abs(introMusic.currentTime - openingVideo.currentTime) > 0.25) {
+        introMusic.currentTime = openingVideo.currentTime;
+    }
+});
+
+document.addEventListener("pointerdown", function startIntroWithUserGesture() {
+    openingVideo.play().catch(function(error) {
+        console.error("Opening video could not be played:", error);
+    });
+    startIntroAudio();
+    document.removeEventListener("pointerdown", startIntroWithUserGesture);
+}, { once: true });
+
 skipVideoBtn.addEventListener("click", function() {
     openingVideo.pause();
     finishVideoIntro();
@@ -250,3 +293,29 @@ window.addEventListener("message", function(event) {
         }
     }
 });
+
+const typeMatchupOverlay = document.getElementById("typeMatchupOverlay");
+function showTypeMatchup() {
+    if (!typeMatchupOverlay) {
+        return;
+    }
+    typeMatchupOverlay.classList.remove("is-dismissed");
+    document.addEventListener("pointerdown", dismissTypeMatchup);
+    document.addEventListener("keydown", dismissTypeMatchupOnKey);
+}
+
+function dismissTypeMatchup() {
+    if (!typeMatchupOverlay || typeMatchupOverlay.classList.contains("is-dismissed")) {
+        return;
+    }
+    typeMatchupOverlay.classList.add("is-dismissed");
+    document.removeEventListener("pointerdown", dismissTypeMatchup);
+    document.removeEventListener("keydown", dismissTypeMatchupOnKey);
+}
+
+function dismissTypeMatchupOnKey(event) {
+    if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
+        dismissTypeMatchup();
+    }
+}
+

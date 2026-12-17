@@ -772,14 +772,71 @@ body {
 
 #openingVideo {
     pointer-events: none;
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
+    width: 100vw;
     height: 100%;
-    object-fit: cover;
+    height: 100vh;
+    height: 100dvh;
+    object-fit: contain;
+    object-position: center;
     z-index: 9999;
     border: none;
+}
+
+@media (max-width: 600px) {
+    #skipVideoBtn {
+        bottom: 12px;
+        right: 12px;
+        max-width: calc(100vw - 24px);
+        padding: 10px 12px;
+        font-size: 8px;
+    }
+
+    .intro-content {
+        width: 94%;
+        max-height: 100dvh;
+        overflow: hidden;
+    }
+
+    .intro-small {
+        margin-bottom: 10px;
+    }
+
+    .intro-title {
+        margin-bottom: 12px;
+    }
+
+    .intro-ball {
+        width: 65px;
+        height: 65px;
+    }
+
+    .intro-content h2 {
+        margin: 10px 0;
+        font-size: 14px;
+    }
+
+    .intro-name-input {
+        margin-top: 10px;
+        padding: 8px;
+    }
+
+    .trainer-option {
+        height: auto;
+        min-height: 95px;
+    }
+
+    .trainer-option img {
+        height: 60px;
+    }
+
+    #startGameBtn {
+        margin-top: 8px;
+        padding: 11px 16px;
+    }
 }
 
 
@@ -1295,8 +1352,12 @@ body {
 ============================================ */
 
 body {
-    min-height: 100vh;
-    padding: 35px 15px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
     background:
         radial-gradient(ellipse at center, #514968 0%, #211e32 85%);
 }
@@ -1304,11 +1365,20 @@ body {
 /* MAIN CONSOLE */
 
 .gameboy-console {
-    position: relative;
-    width: 100%;
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 35px 38px 25px;
+    --console-scale: 1;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 680px;
+    height: 1000px;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 28px 38px 18px;
+    display: flex;
+    flex-direction: column;
+    transform: translate(-50%, -50%) scale(var(--console-scale));
+    transform-origin: center;
 
     background: linear-gradient(
         145deg,
@@ -1333,6 +1403,11 @@ body {
 .gameboy-screen {
     position: relative;
     width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     padding: 12px;
 
     background: #343044;
@@ -1348,7 +1423,8 @@ body {
 /* Remove old header appearance */
 
 .gameboy-screen .hero {
-    padding: 18px 10px;
+    flex: 0 0 auto;
+    padding: 8px 10px;
     margin: 0;
     background: transparent;
     border: none;
@@ -1356,7 +1432,7 @@ body {
 
 .gameboy-screen .hero h1 {
     font-size: clamp(13px, 2.5vw, 21px);
-    margin: 8px 0;
+    margin: 4px 0;
 }
 
 /* MAIN CONTENT */
@@ -1364,8 +1440,13 @@ body {
 .gameboy-screen .battle-container {
     width: 100%;
     max-width: 100%;
-    margin: 0 auto !important;
-    padding: 12px !important;
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 8px !important;
+    display: flex;
+    flex-direction: column;
 
     background: transparent;
     border: none;
@@ -1373,7 +1454,8 @@ body {
 }
 
 .gameboy-screen .game-heading {
-    margin-bottom: 15px;
+    flex: 0 0 auto;
+    margin-bottom: 6px;
 }
 
 .gameboy-screen .game-heading span {
@@ -1383,6 +1465,7 @@ body {
 .gameboy-screen .game-heading h2 {
     color: #f5d65b;
     font-size: 15px;
+    margin: 4px 0;
 }
 
 /* ============================================
@@ -1390,13 +1473,15 @@ body {
 ============================================ */
 
 .gameboy-screen .scoreboard {
-    margin-bottom: 15px;
+    flex: 0 0 auto;
+    margin-bottom: 6px;
 }
 
 .gameboy-screen .score-box {
     background: #dcd8e7;
     border: 3px solid #262336;
     box-shadow: 3px 3px #171522;
+    padding: 6px 12px;
 }
 
 .gameboy-screen .score-divider {
@@ -1409,6 +1494,10 @@ body {
 ============================================ */
 
 .gameboy-screen .battle-screen {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     background: #282438;
     border: 4px solid #171522;
     padding: 6px;
@@ -1419,7 +1508,9 @@ body {
 
 .gameboy-screen .pokemon-battlefield {
     position: relative;
-    height: 440px;
+    flex: 1 1 auto;
+    min-height: 180px;
+    height: auto;
     overflow: hidden;
 
     background:
@@ -1566,6 +1657,10 @@ body {
 ============================================ */
 
 .gameboy-screen .pokemon-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    flex: 0 0 150px;
+    min-height: 150px;
     background: #39344d;
     border-top: 4px solid #171522;
     padding: 8px;
@@ -1611,13 +1706,86 @@ body {
 ============================================ */
 
 .gameboy-screen .type-chart {
+    flex: 0 0 auto;
+    max-width: 480px;
+    width: 100%;
+    margin: 6px auto 0;
+    padding: 5px 12px;
     background: #ded9e7;
     border: 3px solid #343044;
     box-shadow: 3px 3px #171522;
 }
 
+.gameboy-screen .battle-container > .type-chart {
+    display: none;
+}
+
+.type-matchup-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: rgba(24, 21, 36, .84);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .45s ease, visibility .45s ease;
+    cursor: pointer;
+}
+
+.type-matchup-overlay.is-dismissed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.type-matchup-overlay .type-chart {
+    max-width: min(480px, 90%);
+    margin: 0;
+    padding: 22px;
+}
+
+.type-matchup-overlay .type-chart p {
+    margin: 20px 0 0;
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.type-matchup-overlay .type-matchup {
+    padding: 10px 0;
+    font-size: 20px;
+}
+
 .gameboy-screen .type-chart h2 {
     color: #302b42;
+    margin: 4px 0;
+}
+
+/* Keep the game layout in its intended proportions; the whole console is
+   scaled as one unit on smaller viewports. */
+.gameboy-screen .pokemon-dialogue,
+.gameboy-screen .pokemon-menu {
+    min-width: 0;
+    min-height: 0;
+}
+
+.gameboy-screen .pokemon-menu {
+    grid-template-columns: 1fr 1fr;
+}
+
+.gameboy-screen .win-banner {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    z-index: 20;
+    width: min(420px, calc(100% - 30px));
+    margin: 0;
+    padding: 8px;
+    transform: translateX(-50%);
 }
 
 /* ============================================
@@ -1625,7 +1793,8 @@ body {
 ============================================ */
 
 .gameboy-brand {
-    margin: 17px 0 12px 10px;
+    flex: 0 0 auto;
+    margin: 7px 0 5px 10px;
 
     font-family: 'Press Start 2P', cursive;
     font-size: 15px;
@@ -1647,8 +1816,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    padding: 8px 35px 15px;
+    flex: 0 0 105px;
+    padding: 3px 35px 5px;
 }
 
 /* D-PAD */
@@ -1752,6 +1921,7 @@ body {
 /* SELECT AND START */
 
 .gameboy-bottom {
+    flex: 0 0 auto;
     text-align: center;
     color: #48415f;
 
@@ -1770,79 +1940,445 @@ body {
 ============================================ */
 
 @media (max-width: 576px) {
-
-    body {
-        padding: 12px 5px;
+    /* No separate layout rules: the complete console scales uniformly at every size. */
+    .gameboy-screen .trainer-sprite {
+        width: 110px;
+        height: 150px;
     }
 
-    .gameboy-console {
-        padding: 17px 10px 15px;
-        border-radius: 20px 20px 40px 20px;
+    .gameboy-screen .rival-trainer {
+        right: 2%;
     }
 
-    .gameboy-screen {
-        padding: 5px;
-    }
-
-    .gameboy-screen .battle-container {
-        padding: 5px !important;
-    }
-
-    .gameboy-screen .pokemon-battlefield {
-        height: 370px;
+    .gameboy-screen .player-trainer {
+        left: 2%;
     }
 
     .gameboy-screen .rival-sprite {
-        right: 22%;
+        right: 24%;
     }
 
     .gameboy-screen .player-sprite {
-        left: 22%;
-    }
-
-    .gameboy-screen .trainer-sprite {
-        width: 75px;
-        height: 110px;
+        left: 24%;
     }
 
     .gameboy-screen .pokemon-status {
-        width: 55%;
-        padding: 8px;
+        width: 43%;
+        padding: 13px 17px;
+    }
+}
+
+/* ============================================
+   NINTENDO 3DS BATTLE LAYOUT
+============================================ */
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 12px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, #526b91 0%, #20273c 72%);
+}
+
+.nintendo-3ds {
+    position: relative;
+    width: min(1180px, calc(100vw - 24px));
+    height: min(900px, calc(100dvh - 24px));
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(10px, 2vw, 22px);
+    display: block;
+    transform: none;
+    overflow: hidden;
+    border: 3px solid #111a30;
+    border-radius: 34px 34px 48px 48px;
+    background: linear-gradient(135deg, #4266aa, #253e7b 55%, #192d5c);
+    box-shadow: inset 5px 5px 10px #ffffff45, inset -8px -8px 14px #09142e99,
+        0 22px 55px #080d1d99;
+}
+
+.ds-game-area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.08fr) 18px auto minmax(0, .92fr);
+    overflow: hidden;
+    padding: clamp(8px, 1.4vw, 16px);
+    border: 4px solid #141a28;
+    border-radius: 18px;
+    background: #d8d9dd;
+    box-shadow: inset 0 0 0 3px #ffffffa8, 0 5px 0 #10182b;
+}
+
+.ds-game-area > .hero,
+.ds-game-area .game-heading,
+.ds-game-area .battle-container > .type-chart,
+.gameboy-brand,
+.gameboy-controls,
+.gameboy-bottom {
+    display: none !important;
+}
+
+.ds-game-area .battle-container,
+.ds-game-area .battle-screen {
+    display: contents;
+}
+
+.ds-game-area .scoreboard {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 3px 8px;
+    background: linear-gradient(#f4f4f4, #c7c9d0);
+}
+
+.ds-game-area .score-box {
+    width: auto;
+    min-width: 74px;
+    padding: 3px 8px;
+    border: 2px solid #33394a;
+    box-shadow: none;
+    background: #fff;
+}
+
+.ds-game-area .score-box span {
+    display: inline;
+    font-size: 7px;
+}
+
+.ds-game-area .score-box strong {
+    margin-left: 5px;
+    font-size: 14px;
+}
+
+.ds-game-area .score-divider {
+    font-size: 8px;
+    color: #37394a;
+}
+
+.ds-game-area .pokemon-battlefield {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    border: 6px solid #151820;
+    background:
+        linear-gradient(180deg, transparent 0 55%, #d1f47a 56%, #9bdf58 67%, #51bd67 68%, #36a566 100%),
+        repeating-linear-gradient(0deg, #57d9c1 0 22px, #47cbb4 23px 31px, #63e2c9 32px 43px);
+}
+
+.ds-game-area .pokemon-battlefield::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 24%;
+    pointer-events: none;
+    background: repeating-linear-gradient(165deg, transparent 0 12px, #20864b55 13px 16px);
+}
+
+.ds-game-area .battle-platform {
+    width: clamp(150px, 28vw, 300px);
+    height: clamp(38px, 6vw, 72px);
+    background: radial-gradient(ellipse, #65ce76, #39a85c 68%, #d8be64 72%, #b08e45 80%, transparent 82%);
+    border: 0;
+    box-shadow: none;
+}
+
+.ds-game-area .rival-status {
+    top: 12px;
+    left: 12px;
+}
+
+.ds-game-area .player-status {
+    right: 12px;
+    bottom: 12px;
+}
+
+.ds-game-area .pokemon-status {
+    width: min(43%, 320px);
+    padding: 9px 12px;
+    border: 3px solid #4a4c50;
+    border-radius: 6px;
+    background: #f8f8ee;
+    box-shadow: inset 0 0 0 3px #d0d0c7, 3px 3px #2228;
+}
+
+.ds-game-area .status-top {
+    margin-bottom: 5px;
+}
+
+.ds-game-area .status-top h3,
+.ds-game-area .status-top span,
+.ds-game-area .status-bottom {
+    font-size: clamp(7px, 1vw, 11px);
+}
+
+.ds-game-area .hp-bar {
+    height: 10px;
+    background: #5a5a54;
+    border: 2px solid #373737;
+}
+
+.ds-game-area .pokemon-controls {
+    grid-column: 1;
+    grid-row: 4;
+    min-height: 0;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(54px, .65fr) minmax(0, 1.5fr) auto;
+    gap: clamp(6px, 1vw, 12px);
+    padding: clamp(8px, 1.4vw, 16px);
+    border: 5px solid #20232b;
+    border-top-width: 3px;
+    background:
+        linear-gradient(135deg, #fff 0 48%, #ececf0 49% 100%);
+}
+
+.ds-game-area .pokemon-dialogue {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    padding: 8px 16px;
+    border: 4px solid #252932;
+    outline: 3px solid #8d969d;
+    border-radius: 5px;
+    background: linear-gradient(#fff, #f4f5f4);
+    box-shadow: inset 0 0 0 3px #d8dce0;
+    color: #353847;
+}
+
+.ds-game-area .pokemon-dialogue p {
+    color: #353847;
+    font-family: 'VT323', monospace;
+    font-size: clamp(20px, 2.5vw, 34px);
+    line-height: 1.1;
+}
+
+.ds-game-area .dialogue-arrow {
+    display: none;
+}
+
+.ds-game-area .pokemon-menu {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    padding: clamp(6px, 1vw, 12px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(5px, .9vw, 10px);
+    border: 0;
+    outline: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.ds-game-area #mainMenu button {
+    min-width: 0;
+    border: 4px solid #292c32;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    color: #fff;
+    font-size: clamp(9px, 1.4vw, 15px);
+    text-shadow: 2px 2px #0008;
+    box-shadow: inset 0 0 0 4px #ffffff65, inset 0 -8px #0002, 0 4px #2228;
+}
+
+.ds-game-area #mainMenu button:first-child {
+    grid-column: 1 / -1;
+    color: white;
+    background: linear-gradient(#db5353, #a9303b);
+}
+
+.ds-game-area #mainMenu button:nth-child(2) {
+    background: linear-gradient(#e7aa35, #9e6e19);
+}
+
+.ds-game-area #mainMenu button:nth-child(3) {
+    background: linear-gradient(#60bd3c, #347b25);
+}
+
+.ds-game-area #mainMenu button:nth-child(4) {
+    background: linear-gradient(#37b7df, #22648f);
+}
+
+.ds-game-area .pokemon-menu button:hover {
+    filter: brightness(1.15);
+    color: #000;
+    text-shadow: none;
+}
+
+.ds-game-area #mainMenu button:hover {
+    color: #000;
+    text-shadow: none;
+}
+
+.ds-game-area .move-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-row: 2;
+}
+
+.ds-game-area .move-menu button {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 4px solid #3c414a;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #f8f6ec, #d8d7d1);
+    color: #30343c;
+    text-shadow: none;
+    box-shadow: inset 0 0 0 3px #ffffff, 0 3px #393e47;
+    font-family: 'VT323', monospace;
+    font-size: clamp(18px, 2.1vw, 27px);
+}
+
+.ds-game-area .move-menu button:nth-child(1) {
+    background: linear-gradient(135deg, #e7f6fb, #b9e1eb);
+}
+
+.ds-game-area .move-menu button:nth-child(2) {
+    background: linear-gradient(135deg, #f7efcf, #e4d596);
+}
+
+.ds-game-area .move-menu button:nth-child(3) {
+    background: linear-gradient(135deg, #f7dfd8, #e9b9ac);
+}
+
+.ds-game-area .move-menu button:nth-child(4) {
+    background: linear-gradient(135deg, #e9e4f5, #c9bddf);
+}
+
+.ds-game-area .menu-move-name {
+    text-align: left;
+    line-height: 1;
+}
+
+.ds-game-area .menu-move-type {
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    border: 1px solid #64666b;
+    border-radius: 4px;
+    background: #656a72;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(6px, .7vw, 9px);
+}
+
+.ds-game-area .move-cancel {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 34px;
+    border: 3px solid #292c32;
+    border-radius: 7px;
+    background: linear-gradient(#4596c1, #276083);
+    box-shadow: inset 0 0 0 3px #ffffff55, 0 3px #2228;
+    color: white;
+    text-shadow: 1px 1px #0008;
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(7px, .8vw, 10px);
+}
+
+.ds-game-area #mainMenu {
+    grid-row: 2 / 4;
+}
+
+.ds-game-area::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 2;
+    z-index: 2;
+    margin: -2px -10px;
+    border: 3px solid #151a29;
+    border-radius: 8px;
+    background: linear-gradient(#52618b, #344269 45%, #1d2b50);
+    box-shadow: inset 0 2px #ffffff4d, 0 3px #10172b;
+    pointer-events: none;
+}
+
+.ds-game-area .win-banner {
+    position: absolute;
+    z-index: 25;
+    left: 50%;
+    top: 50%;
+    width: min(520px, 86%);
+    margin: 0;
+    padding: 20px;
+    transform: translate(-50%, -50%);
+    border: 5px solid #20232b;
+    background: #f8f8ee;
+}
+
+.ds-game-area .type-matchup-overlay {
+    z-index: 30;
+}
+
+@media (max-width: 600px), (max-height: 560px) {
+    .nintendo-3ds {
+        padding: 7px;
+        border-radius: 18px 18px 26px 26px;
     }
 
-    .gameboy-screen .status-top h3 {
+    .ds-game-area {
+        grid-template-rows: minmax(0, 1.05fr) 12px auto minmax(0, .95fr);
+        padding: 5px;
+        border-radius: 10px;
+    }
+
+    .ds-game-area .pokemon-controls {
+        gap: 5px;
+        padding: 6px;
+        grid-template-rows: minmax(45px, .65fr) minmax(0, 1.5fr) auto;
+    }
+
+    .ds-game-area .pokemon-status {
+        width: 49%;
+        padding: 5px 7px;
+    }
+
+    .ds-game-area .status-top h3,
+    .ds-game-area .status-top span,
+    .ds-game-area .status-bottom {
         font-size: 6px;
     }
 
-    .gameboy-screen .status-bottom {
-        font-size: 6px;
-        gap: 4px;
+    .ds-game-area #mainMenu button {
+        border-width: 2px;
+        border-radius: 7px;
+        padding: 4px;
+        font-size: 8px;
     }
 
-    .gameboy-screen .pokemon-controls {
-        grid-template-columns: 1fr;
+    .ds-game-area .move-menu button {
+        padding: 4px 7px;
+        border-width: 2px;
+        font-size: 17px;
     }
 
-    .gameboy-screen .pokemon-dialogue {
-        min-height: 85px;
-    }
-
-    .gameboy-brand {
-        font-size: 10px;
-        margin-left: 5px;
-    }
-
-    .gameboy-controls {
-        padding: 5px 20px 12px;
-    }
-
-    .dpad {
-        transform: scale(.8);
-        transform-origin: left center;
-    }
-
-    .gameboy-button {
-        width: 43px;
-        height: 43px;
+    .ds-game-area .move-cancel {
+        min-height: 27px;
+        border-width: 2px;
+        font-size: 7px;
     }
 }
